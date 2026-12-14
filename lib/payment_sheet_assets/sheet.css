@@ -1,0 +1,84 @@
+:host{font-family:system-ui,sans-serif;color:#243115;font-size:14px}
+*{box-sizing:border-box}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid #d8dfcf;border-radius:8px;background:white;color:#243115;padding:9px 12px;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #8fad22;outline-offset:2px}
+.tools{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:10px 0 16px}
+.tools>input{border:1px solid #d8dfcf;border-radius:9px;padding:12px;background:white;min-width:0;width:360px;max-width:100%;font-size:16px}
+.month-nav{display:none;align-items:center;gap:12px}
+.month-nav span{min-width:90px;text-align:center;font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;font-size:12px}
+.legend span{padding:5px 9px;border-radius:6px}
+.paid{background:#e8f5e7;color:#286438}
+.pending{background:#fff3ce;color:#895900}
+.legend .new{border:1px solid #dce4d3;background:white}
+.covered{background:#f0f2ec;color:#6a7462}
+.table-wrap{width:100%;overflow:auto;border:1px solid #dce4d3;border-radius:12px;max-height:680px;background:white}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:var(--sheet-min,1100px)}
+th{background:#eef2e7;font-size:12px;color:#59694c;padding:14px 9px;position:sticky;top:0;z-index:2}
+td{padding:9px 7px;border-top:1px solid #e7ebdf;text-align:center;min-width:70px;height:75px}
+th.person-head,td.person{position:sticky;left:0;text-align:left;min-width:240px;max-width:300px;background:white;border-right:1px solid #e7ebdf;z-index:1;padding-left:16px}
+th.person-head{background:#eef2e7;z-index:3}
+.student{display:block;font-size:15px;font-weight:650;color:#304712;text-align:left;border:0;padding:0;background:transparent;min-height:32px;line-height:1.4;overflow-wrap:anywhere}
+.student:hover{text-decoration:underline}
+.plan{font-size:12px;color:#68755d;line-height:1.5}
+.check{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-height:54px;cursor:pointer;font-size:12px}
+.check input{accent-color:#799800;width:21px;height:21px;cursor:pointer}
+.receipt{background:transparent;border:none;color:inherit;font-size:12px;white-space:nowrap;padding:3px;min-height:44px}
+.empty{font-size:12px;color:#7b8573}
+small{display:block;font-size:10px}
+.selection{position:sticky;bottom:12px;z-index:4;margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:14px;background:#243115;color:white;border-radius:12px;box-shadow:0 4px 16px #0002}
+.selection[hidden]{display:none}
+.selection strong{margin-right:auto;font-size:14px}
+.primary{background:#d0ff00;border-color:#d0ff00}
+.clear{color:white;background:transparent;border-color:#697558}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px}
+@media(max-width:700px){.tools{flex-wrap:wrap}
+.tools>input{width:100%}
+.month-nav{display:flex;justify-content:space-between;width:100%}
+table{min-width:0;table-layout:fixed}
+th.month,td.month{display:none}
+th.month.current,td.month.current{display:table-cell;width:110px;min-width:0}
+th.person-head,td.person{min-width:0;width:auto;position:static;max-width:none;padding-left:12px}
+.student{font-size:16px}
+.plan{font-size:12px}
+.check{font-size:13px;flex-direction:row;gap:8px}
+.selection{flex-wrap:wrap;padding:12px;bottom:8px}
+.selection strong{width:100%}
+.selection button{flex:1}
+.pagination{flex-wrap:wrap}
+.pagination span{order:3;width:100%;text-align:center}
+}
+
+.student.static{font-weight:650;text-align:left;padding:4px 0}
+.note{display:block;font-size:11px;color:#6a7462;margin-top:3px}
+.student.static:hover{text-decoration:none}
+.none .empty{color:#c3c8bd}
+/* Versión compacta y con color (en celular se mantienen los tamaños táctiles). */
+th{background:#26351a;color:#e6f6a8;letter-spacing:.02em}
+th.person-head{background:#26351a;color:#e6f6a8}
+th.month.current{background:#3d5a1f;color:#d0ff00}
+tbody tr:nth-child(even) td{background:#fafcf6}
+tbody tr:nth-child(even) td.person{background:#fafcf6}
+tbody tr:hover td{background:#f3f8e6}
+td.paid,tbody tr td.paid{background:#e3f4e1}
+td.pending,tbody tr td.pending{background:#fff1c4}
+.legend .paid{border-left:4px solid #2f9e44}
+.legend .pending{border-left:4px solid #e8a400}
+@media(min-width:701px){
+ .tools{margin:4px 0 10px}
+ .tools>input{padding:8px 10px;font-size:14px;width:300px}
+ .legend{margin-bottom:8px;gap:8px;font-size:11px}
+ .legend span{padding:3px 8px}
+ th{padding:9px 7px;font-size:11px}
+ td{height:52px;padding:5px 6px;min-width:62px}
+ th.person-head,td.person{min-width:190px;max-width:260px;padding-left:12px}
+ .student{font-size:14px;min-height:22px;line-height:1.3}
+ .plan{font-size:11px;line-height:1.3}
+ .check{min-height:38px;gap:3px;font-size:11px}
+ .check input{width:18px;height:18px}
+ .receipt{min-height:32px;font-size:11px}
+ button{min-height:36px;padding:6px 12px}
+ .selection{padding:10px 14px}
+}

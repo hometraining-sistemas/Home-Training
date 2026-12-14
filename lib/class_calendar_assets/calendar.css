@@ -1,0 +1,26 @@
+:host{font-family:system-ui,sans-serif;color:#243115;font-size:14px}
+*{box-sizing:border-box}
+button{font:inherit}
+.label{font-size:14px;margin-bottom:6px;color:inherit}
+#calendar{position:relative}
+.card{position:fixed;top:0;left:0;z-index:100000;max-height:calc(100vh - 16px);overflow:auto;width:320px;max-width:calc(100vw - 24px);border:1px solid #d8dfcf;border-radius:12px;background:white;padding:10px;box-shadow:0 10px 28px rgba(36,49,21,.18)}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.month{font-weight:650}
+.nav{border:1px solid #d8dfcf;border-radius:8px;background:white;color:#243115;width:36px;height:36px;cursor:pointer;font-size:18px}
+.nav:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.weekday{text-align:center;font-size:11px;color:#6a7462;padding:4px 0;font-weight:600}
+.day{height:38px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:0}
+button.day{background:#eef4e2;color:#243115;font-weight:650;cursor:pointer}
+button.day:hover{background:#dfeac8}
+button.day.selected{background:#26351a;color:#d0ff00}
+.day.off{color:#c3c8bd;background:transparent;cursor:not-allowed;font-weight:400}
+.day.today{outline:1px dashed #8fad22;outline-offset:-3px}
+button:focus-visible{outline:3px solid #8fad22;outline-offset:2px}
+.field{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:1px solid #d8dfcf;border-radius:8px;background:white;color:#243115;cursor:pointer;text-align:left}
+.field:hover{border-color:#a9b99a}
+.field.open{border-color:#8fad22}
+.field .value{flex:1;font-weight:600;overflow-wrap:anywhere}
+.field .caret{color:#6a7462;font-size:12px}
+.field .icon{font-size:15px}
+.hint{margin-top:8px;font-size:12px;color:#6a7462}
