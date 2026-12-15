@@ -22,6 +22,27 @@ class StaffViewsTests(unittest.TestCase):
   email=next(i for i in app.text_input if i.label=='Correo de acceso')
   self.assertEqual(email.value,'old@test.invalid')
   self.assertFalse(email.disabled)
+ def change_password_as_admin(self,target):
+  database=fixture()
+  database.rows['profiles']=[dict(id=i,full_name=i,role='admin',active=True,created_at='2026-01-01T10:00:00Z') for i in ('carlos','diego')]
+  app=AppTest.from_file(str(ROOT/'views/profesores.py'),default_timeout=10)
+  app.session_state['sb']=database;app.session_state['profile']=dict(id='carlos',role='admin',full_name='carlos')
+  with patch('lib.staff_accounts.configured',return_value=True),patch('lib.staff_accounts.account_emails',return_value={}),patch('lib.staff_accounts.change_password',return_value='x@test.invalid') as change,patch('lib.auth.login',return_value=None) as login:
+   app.run()
+   app.button(key='password_'+target).click().run()
+   for field in app.text_input:
+    if 'contraseña' in field.label:field.input('new-test-password')
+   next(b for b in app.button if b.label=='Guardar nueva contraseña').click().run()
+  self.assertFalse(app.exception)
+  change.assert_called_once_with(target,'new-test-password')
+  return app,login
+ def test_admin_changes_own_password_and_session_is_renewed(self):
+  app,login=self.change_password_as_admin('carlos')
+  login.assert_called_once_with('x@test.invalid','new-test-password')
+  self.assertEqual(app.success[0].value,'Tu contraseña fue actualizada.')
+ def test_admin_changes_other_admin_password_without_switching_session(self):
+  _,login=self.change_password_as_admin('diego')
+  login.assert_not_called()
  def test_students_list_exposes_uncovered_attendance_filter(self):
   database=fixture()
   database.rows['enrollments'][0].update(student_plan_id=None,block_sessions={'session_date':str(today_cl()),'blocks':{'name':'A'}})

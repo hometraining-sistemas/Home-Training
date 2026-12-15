@@ -21,7 +21,7 @@ En **Más opciones → Profesores**:
 - Crear un profesor con nombre, correo y contraseña inicial. La cuenta queda confirmada, activa y con rol profesor.
 - Editar nombre, rol y acceso activo de cuentas existentes. No se permite quitarse el propio acceso de administrador desde la pantalla.
 - Editar el correo de acceso de un profesor desde «Editar acceso». Se actualiza en Auth conservando su identificador y el historial; después puede asignarse una contraseña con «Contraseña». Si no se puede consultar Auth, el correo queda bloqueado y se explica el error para evitar sobrescribirlo a ciegas.
-- Cambiar la contraseña de un profesor. La anterior no se muestra. Entregar las credenciales al profesor por un medio privado.
+- Cambiar la contraseña de cualquier cuenta, de profesor o de administrador, incluida la propia. La anterior no se muestra. Entregar las credenciales a la persona por un medio privado. Al cambiar la propia, la sesión se renueva con la nueva contraseña.
 - Buscar por nombre/correo y filtrar activos/inactivos.
 - Pulsar el nombre para abrir la ficha: correo, teléfono si existe en Auth, rol, estado, creación, último inicio de sesión y confirmación del correo. Solo se consultan campos de presentación, sin contraseñas ni tokens.
 

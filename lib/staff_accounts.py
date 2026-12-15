@@ -81,12 +81,14 @@ def create_teacher(name,email,password):
 
 
 def change_password(user_id,password):
+    """Cambia la contraseña de un profesor o administrador y devuelve su correo de acceso."""
     validate_password(password)
     client,_=_authorized_client()
     profile=client.table('profiles').select('id,role').eq('id',user_id).maybe_single().execute().data
-    if not profile or profile['role']!='teacher':raise AccountError('El cambio de contraseña desde este panel está disponible para profesores.')
-    try:client.auth.admin.update_user_by_id(user_id,dict(password=password))
+    if not profile or profile['role'] not in ('teacher','admin'):raise AccountError('No encontramos esa cuenta del equipo. Actualiza la lista antes de reintentar.')
+    try:user=client.auth.admin.update_user_by_id(user_id,dict(password=password)).user
     except Exception as exc:raise AccountError(_auth_error(exc)) from None
+    return (user.email if user else '') or ''
 
 
 def account_emails():

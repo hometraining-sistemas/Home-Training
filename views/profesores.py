@@ -1,7 +1,7 @@
 """Cuentas del equipo: creación y contraseñas mediante Auth de servidor."""
 import streamlit as st
 
-from lib.auth import db, current_profile, is_admin
+from lib.auth import db, current_profile, is_admin, login, logout
 from lib.ui import page_header
 from lib.payments import all_rows, normalized
 from lib.staff_accounts import configured, account_emails, create_teacher, change_password, change_email, account_details, AccountError
@@ -26,18 +26,25 @@ def create_dialog():
             st.rerun()
 
 
-@st.dialog('Cambiar contraseña del profesor',width='medium')
+@st.dialog('Cambiar contraseña',width='medium')
 def password_dialog(profile):
     st.write(f"**{profile['full_name']}**")
     st.caption('La nueva contraseña reemplazará la anterior. No se muestra ni se conserva la contraseña actual.')
+    own=profile['id']==current_profile()['id']
+    if own:st.info('Es tu propia cuenta: desde ahora entrarás con la nueva contraseña.')
     with st.form('teacher_password'):
         password=st.text_input('Nueva contraseña',type='password')
         confirmation=st.text_input('Repetir nueva contraseña',type='password')
         if st.form_submit_button('Guardar nueva contraseña',type='primary',width='stretch'):
             if password!=confirmation:st.error('Las contraseñas no coinciden.');return
-            try:change_password(profile['id'],password)
+            try:email=change_password(profile['id'],password)
             except AccountError as exc:st.error(str(exc));return
-            st.session_state['accounts_flash']='Contraseña actualizada. Entrega la nueva contraseña al profesor por un medio privado.'
+            if own:
+                # Supabase puede cerrar las sesiones de la cuenta al cambiar su contraseña: se entra de nuevo con la nueva.
+                try:error=login(email,password)
+                except Exception:error='No se pudo renovar la sesión.'
+                if error:logout()
+            st.session_state['accounts_flash']='Tu contraseña fue actualizada.' if own else 'Contraseña actualizada. Entrégala a la persona por un medio privado.'
             st.rerun()
 
 
@@ -106,7 +113,7 @@ def account_name(profile,email,ready):
 def account_actions(profile,ready):
     a,b=st.columns(2)
     if a.button('Editar acceso',key='edit_account_'+profile['id'],width='stretch'):edit_dialog(profile)
-    if profile['role']=='teacher' and b.button('Contraseña',key='password_'+profile['id'],width='stretch',disabled=not ready):password_dialog(profile)
+    if b.button('Contraseña',key='password_'+profile['id'],width='stretch',disabled=not ready):password_dialog(profile)
 
 
 st.markdown('<style>[class*="st-key-staff_account_card_"]{background:#fff;border:1px solid #dce3d4!important;border-radius:14px;padding:16px;}[class*="st-key-account_profile_"] button{padding:0!important;text-align:left!important;}[class*="st-key-account_profile_"] button p{font-size:17px!important;font-weight:700!important;color:#365316!important;text-decoration:underline;text-underline-offset:3px;}</style>',unsafe_allow_html=True)

@@ -34,14 +34,20 @@ class AccountTests(unittest.TestCase):
   with patch('lib.staff_accounts._authorized_client') as auth:
    with self.assertRaises(AccountError):change_password('teacher','123')
    auth.assert_not_called()
- def test_password_update_targets_teacher_only(self):
+ def test_password_update_targets_selected_teacher(self):
   client=self.client();client.table.return_value.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value.data=dict(id='teacher',role='teacher')
   with patch('lib.staff_accounts._authorized_client',return_value=(client,'admin')):change_password('teacher','new-test-password')
   client.auth.admin.update_user_by_id.assert_called_once_with('teacher',dict(password='new-test-password'))
- def test_cannot_reset_administrator_password_from_teacher_dialog(self):
+ def test_administrator_password_can_be_changed(self):
   client=self.client();client.table.return_value.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value.data=dict(id='admin',role='admin')
   with patch('lib.staff_accounts._authorized_client',return_value=(client,'admin')):
-   with self.assertRaises(AccountError):change_password('admin','new-test-password')
+   client.auth.admin.update_user_by_id.return_value.user=SimpleNamespace(id='admin',email='admin@test.invalid')
+   self.assertEqual(change_password('admin','new-test-password'),'admin@test.invalid')
+  client.auth.admin.update_user_by_id.assert_called_once_with('admin',dict(password='new-test-password'))
+ def test_password_of_unknown_account_is_rejected(self):
+  client=self.client();client.table.return_value.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value.data=None
+  with patch('lib.staff_accounts._authorized_client',return_value=(client,'admin')):
+   with self.assertRaises(AccountError):change_password('missing','new-test-password')
   client.auth.admin.update_user_by_id.assert_not_called()
 
  def test_details_return_only_display_fields(self):
